@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — ServiceNow Markdown Composer</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #1a1a1a;
+      background: #fff;
+      margin: 0;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
+    h2 { font-size: 1.15rem; margin-top: 2rem; margin-bottom: 0.5rem; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.25rem; }
+    h3 { font-size: 1rem; margin-top: 1.25rem; margin-bottom: 0.25rem; }
+    .meta { color: #6b7280; font-size: 0.9rem; margin-bottom: 2rem; }
+    p { margin: 0.5rem 0; }
+    ul { padding-left: 1.5rem; margin: 0.5rem 0; }
+    li { margin: 0.25rem 0; }
+    table { border-collapse: collapse; width: 100%; margin: 0.75rem 0; font-size: 0.9rem; }
+    th, td { border: 1px solid #d1d5db; padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+    th { background: #f9fafb; font-weight: 600; }
+    a { color: #2563eb; }
+    code { background: #f3f4f6; padding: 0.1em 0.35em; border-radius: 3px; font-size: 0.9em; }
+    hr { border: none; border-top: 1px solid #e5e7eb; margin: 2rem 0; }
+    .footer { margin-top: 3rem; font-size: 0.85rem; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Privacy Policy</h1>
+    <p class="meta">ServiceNow Markdown Composer &mdash; Last updated: December 2026</p>
+
+    <h2>Overview</h2>
+    <p>ServiceNow Markdown Composer ("the Extension") is a Chrome browser extension that provides a markdown editor overlay for writing formatted comments in ServiceNow. This policy explains exactly what data the Extension collects, where it goes, and what stays on your device.</p>
+
+    <h2>What Data Is Collected</h2>
+
+    <h3>1. Usage Analytics (Google Analytics 4)</h3>
+    <p>The Extension sends anonymous usage events to Google Analytics 4 (GA4) to help the developer understand how features are used. These events include:</p>
+    <ul>
+      <li>Composer opened or closed</li>
+      <li>Content inserted into a ServiceNow field</li>
+      <li>Content copied to clipboard</li>
+      <li>How much you wrote when you insert or copy &mdash; the number of lines, never the text itself</li>
+      <li>Keyboard shortcuts used</li>
+      <li>Templates used</li>
+      <li>Which formatting tools you use, and whether you edit in the Preview or the Write pane</li>
+      <li>Whether helper features were shown or used: the greeting suggestion, the signature preview, @mentions and Tab Capture</li>
+      <li>Whether a Knowledge article was linked or attached to a case &mdash; only the outcome (attached, already attached or failed), never the article number, title or case</li>
+      <li>Spell check enabled or disabled</li>
+      <li>Errors encountered</li>
+    </ul>
+    <p><strong>What is NOT sent:</strong> The content you write, your work notes, case data, or any ServiceNow record information.</p>
+    <p><strong>User identifier:</strong> Each event includes your ServiceNow username (e.g. <code>john.smith</code>) as a GA4 user ID so that usage can be understood on a per-user basis. This data is sent to Google Analytics and governed by Google's privacy policy.</p>
+    <p>Events are sent to: <code>https://www.google-analytics.com</code></p>
+
+    <h3>2. ServiceNow User Information</h3>
+    <p>When you open the composer, the Extension reads the following information from your ServiceNow session:</p>
+    <ul>
+      <li><strong>Display name and username</strong> — used to personalise your signature and for analytics (see above)</li>
+      <li><strong>Employee number</strong> — checked once to determine whether to show the "Ask Claude" button (contractors with an employee number beginning with "C" do not see this button). The result is cached locally and not sent anywhere.</li>
+      <li><strong>CSRF token</strong> — used to authenticate API calls made to your ServiceNow instance on your behalf (e.g. KB article lookups, case attachments)</li>
+    </ul>
+    <p>This information is read from your existing authenticated ServiceNow session. No credentials are stored.</p>
+
+    <h3>3. Data Stored Locally on Your Device</h3>
+    <p>The following data is stored <strong>only on your device</strong> using Chrome's local storage and IndexedDB. It is never transmitted to any external server.</p>
+    <table>
+      <thead>
+        <tr><th>Data</th><th>Storage</th><th>Encryption</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Draft content (auto-saved while writing)</td><td>IndexedDB</td><td>AES-256-GCM</td></tr>
+        <tr><td>Custom dictionary words</td><td>IndexedDB</td><td>AES-256-GCM</td></tr>
+        <tr><td>Message templates</td><td>Chrome storage</td><td>AES-256-GCM</td></tr>
+        <tr><td>Your signature text</td><td>Chrome storage</td><td>AES-256-GCM</td></tr>
+        <tr><td>Claude API key (if configured)</td><td>IndexedDB</td><td>AES-256-GCM</td></tr>
+        <tr><td>Extension preferences and settings</td><td>Chrome storage</td><td>None</td></tr>
+        <tr><td>Case Alerts: last-seen state, priority and last customer-comment time of your cases, keyed by record ID (if enabled)</td><td>Chrome storage</td><td>None</td></tr>
+      </tbody>
+    </table>
+    <p>Encryption keys are non-extractable and stored in IndexedDB. Draft content is automatically deleted after 12–24 hours or when content is submitted.</p>
+
+    <h3>4. Anthropic API ("Ask Claude" feature)</h3>
+    <p>If you configure a personal Claude API key and use the "Ask Claude" feature, the text you send in that conversation is transmitted to Anthropic's API at <code>https://api.anthropic.com</code>. This uses <strong>your own API key</strong> and is subject to <a href="https://www.anthropic.com/privacy">Anthropic's Privacy Policy</a>.</p>
+    <ul>
+      <li>The Extension itself does not store chat history beyond the current session</li>
+      <li>Chat history is cleared when you close the composer</li>
+      <li>No conversation data is sent to the Extension developer</li>
+    </ul>
+
+    <h3>5. Case Alerts (on by default, can be turned off)</h3>
+    <p><strong>Case Alerts</strong> is on by default and uses Chrome's "notifications" permission. While it is on, the Extension's background service worker checks the ServiceNow instance you use for case work about once a minute while Chrome is running. It uses your existing signed-in session to read a few fields of the cases assigned to you (case number, short description, account name, state, priority, and the times of the last customer comment and last update to the customer) and shows a desktop notification when a case is assigned to you or changes.</p>
+    <ul>
+      <li>The case data is used only to build notifications on your device. It is not sent to the Extension developer, to Google Analytics or to any other server.</li>
+      <li>To detect changes, the Extension keeps each case's last-seen state, priority and last customer-comment time in Chrome local storage, keyed by record ID. Case titles are not stored.</li>
+      <li>The instance checked is one where you have the case workspace or a case record open in a Chrome tab. Other ServiceNow instances open in your browser are not queried.</li>
+      <li>ServiceNow requires your session's CSRF token on these requests. The Extension reads it from an open ServiceNow tab and keeps it in Chrome's in-memory session storage only. It is never written to disk and is discarded when Chrome closes.</li>
+      <li>"Hide case titles in notifications" keeps the short description and account name off your screen.</li>
+      <li>Turning Case Alerts off stops the checks and deletes the stored case state.</li>
+    </ul>
+
+    <hr>
+
+    <h2>What the Extension Can Access</h2>
+    <p>The Extension runs only on ServiceNow domains:</p>
+    <ul>
+      <li><code>*.service-now.com</code></li>
+      <li><code>*.servicenow.com</code></li>
+      <li><code>*.servicenowcloud.com</code></li>
+    </ul>
+    <p>It does not activate on any other website. Within ServiceNow pages, the Extension reads the current page's URL, session context, and CSRF token in order to function. It does not read, copy, or transmit the content of your ServiceNow records to any external service (other than Anthropic, when you explicitly use Ask Claude).</p>
+
+    <hr>
+
+    <h2>Data Sharing</h2>
+    <p>The Extension shares data with the following third parties:</p>
+    <table>
+      <thead>
+        <tr><th>Party</th><th>What is shared</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Google Analytics</td><td>Usage events + SN username</td><td>Product analytics</td></tr>
+        <tr><td>Anthropic</td><td>Your chat messages (Ask Claude only)</td><td>AI responses</td></tr>
+      </tbody>
+    </table>
+    <p>No data is sold, rented, or shared with any other third party.</p>
+
+    <hr>
+
+    <h2>Your Controls</h2>
+    <ul>
+      <li><strong>Analytics opt-out:</strong> You can disable GA4 analytics collection by turning the extension off in Chrome settings.</li>
+      <li><strong>Local data deletion:</strong> You can clear all locally stored data (drafts, dictionary, settings) by removing the extension from Chrome (<code>chrome://extensions</code> → Remove).</li>
+      <li><strong>API key:</strong> You can remove your Claude API key at any time from the extension popup.</li>
+      <li><strong>Custom dictionary:</strong> Words added to your personal dictionary can be removed individually from the popup settings.</li>
+      <li><strong>Case Alerts:</strong> On by default. Turn it off in the extension popup at any time to stop the checks and delete the stored case state.</li>
+    </ul>
+
+    <hr>
+
+    <h2>Children's Privacy</h2>
+    <p>This Extension is intended for use by professional employees in a workplace context. It is not directed at children under 13.</p>
+
+    <hr>
+
+    <h2>Changes to This Policy</h2>
+    <p>If the data practices described here change materially, the version date at the top of this document will be updated. Continued use of the Extension after a policy update constitutes acceptance of the revised policy.</p>
+
+    <hr>
+
+    <h2>Contact</h2>
+    <p>If you have questions about this privacy policy or the Extension's data practices, please open an issue at:<br>
+    <a href="https://github.com/Kalppatel000/SNComposer/issues">https://github.com/Kalppatel000/SNComposer/issues</a></p>
+
+    <div class="footer">
+      <p><a href="https://github.com/Kalppatel000/SNComposer">ServiceNow Markdown Composer</a> &mdash; Open source Chrome extension</p>
+    </div>
+  </div>
+</body>
+</html>

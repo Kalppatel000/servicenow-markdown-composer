@@ -1,0 +1,44 @@
+{
+  "name": "sn-markdown-composer",
+  "version": "1.0.22",
+  "description": "ServiceNow Markdown Composer - Write markdown comments with live preview",
+  "main": "index.js",
+  "scripts": {
+    "build": "webpack --mode production",
+    "dev": "webpack --mode development --watch",
+    "clean": "rm -rf dist",
+    "pack": "npm run build && cd dist && zip -r ../extension.zip ."
+  },
+  "keywords": [
+    "servicenow",
+    "markdown",
+    "chrome-extension",
+    "showdown"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.20.0",
+    "@codemirror/lint": "^6.9.4",
+    "nspell": "^2.1.5",
+    "showdown": "^2.1.0",
+    "turndown": "^7.1.3"
+  },
+  "devDependencies": {
+    "@codemirror/lang-markdown": "^6.2.4",
+    "@codemirror/state": "^6.4.0",
+    "@codemirror/view": "^6.24.0",
+    "@types/chrome": "^0.0.260",
+    "@types/showdown": "^2.0.6",
+    "@types/turndown": "^5.0.6",
+    "codemirror": "^6.0.1",
+    "copy-webpack-plugin": "^12.0.2",
+    "css-loader": "^6.10.0",
+    "sharp": "^0.34.5",
+    "style-loader": "^3.3.4",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.3.3",
+    "webpack": "^5.90.1",
+    "webpack-cli": "^5.1.4"
+  }
+}
