@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ServiceNow Markdown Composer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <div class="popup-header">
+      <h1>📝 ServiceNow Markdown Composer</h1>
+    </div>
+
+    <div class="popup-content">
+      <div class="setting-item">
+        <label class="toggle-label">
+          <input type="checkbox" id="enabled-toggle" checked>
+          <span class="toggle-text">Extension Enabled</span>
+        </label>
+      </div>
+
+      <div class="setting-item">
+        <label class="toggle-label">
+          <input type="checkbox" id="spellcheck-toggle" checked>
+          <span class="toggle-text">Spell Check</span>
+        </label>
+      </div>
+
+      <div class="setting-item sub-setting" id="preload-setting">
+        <label class="toggle-label">
+          <input type="checkbox" id="preload-toggle">
+          <span class="toggle-text">Pre-load Dictionary</span>
+        </label>
+        <p class="setting-description">Load dictionary on page load for instant spell check</p>
+      </div>
+
+      <div class="setting-item">
+        <label class="toggle-label">
+          <input type="checkbox" id="esc-copy-toggle">
+          <span class="toggle-text">Esc to Copy & Close</span>
+        </label>
+        <p class="setting-description">Press Esc to copy formatted content and close composer</p>
+      </div>
+
+      <div class="setting-item">
+        <label class="toggle-label">
+          <input type="checkbox" id="copy-on-select-toggle">
+          <span class="toggle-text">Copy on Select</span>
+        </label>
+        <p class="setting-description">Automatically copy text you select with the mouse on ServiceNow pages (not in editable fields)</p>
+      </div>
+
+      <div class="setting-item">
+        <label class="toggle-label">
+          <input type="checkbox" id="case-alerts-toggle">
+          <span class="toggle-text">Case Alerts</span>
+        </label>
+        <p class="setting-description">System notifications when a case is assigned to you or changes. Checks ServiceNow every minute while Chrome is open.</p>
+        <p class="setting-description" id="case-alerts-status" hidden></p>
+      </div>
+
+      <div id="case-alerts-options" class="alert-options" hidden>
+        <label class="toggle-label option-label">
+          <input type="checkbox" id="case-alert-new-assignment">
+          <span class="option-text">New case assigned to me</span>
+        </label>
+        <label class="toggle-label option-label">
+          <input type="checkbox" id="case-alert-reopened">
+          <span class="option-text">Solution not accepted (back to active)</span>
+        </label>
+        <label class="toggle-label option-label">
+          <input type="checkbox" id="case-alert-customer-reply">
+          <span class="option-text">Customer replied</span>
+        </label>
+        <label class="toggle-label option-label">
+          <input type="checkbox" id="case-alert-priority-change">
+          <span class="option-text">Priority changed</span>
+        </label>
+        <label class="toggle-label option-label">
+          <input type="checkbox" id="case-alert-state-change">
+          <span class="option-text">Other state changes (incl. closed)</span>
+        </label>
+        <label class="toggle-label option-label">
+          <input type="checkbox" id="case-alert-hide-titles">
+          <span class="option-text">Hide case titles in notifications</span>
+        </label>
+      </div>
+
+      <div class="setting-item">
+        <label class="toggle-label">
+          <input type="checkbox" id="debug-logging-toggle">
+          <span class="toggle-text">Debug Logging</span>
+        </label>
+        <p class="setting-description">Prints detailed logs to the browser console (F12) for troubleshooting. Leave off normally.</p>
+      </div>
+
+      <div class="status-section">
+        <p class="status-label">Status:</p>
+        <p id="status-text" class="status-active">Active on ServiceNow pages</p>
+      </div>
+
+      <div class="actions-section">
+        <button id="help-button" class="action-button">
+          📚 Help & Documentation
+        </button>
+        <button id="feedback-button" class="action-button">
+          💬 Send Feedback
+        </button>
+      </div>
+    </div>
+
+    <div class="popup-footer">
+      <p>Made with ❤️ for ServiceNow users</p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
