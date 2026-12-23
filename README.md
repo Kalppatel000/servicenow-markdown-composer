@@ -42,29 +42,37 @@ A Chrome extension that adds a powerful markdown editor to ServiceNow comment fi
 
 ## Installation
 
-### From Source
+### Prebuilt (no build needed)
+
+The production build is committed in [`dist/`](dist/), so the extension can be loaded straight from a clone:
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/Kalppatel000/SNComposer.git
-   cd SNComposer
+   git clone https://github.com/Kalppatel000/servicenow-markdown-composer.git
+   cd servicenow-markdown-composer
    ```
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Build the extension:
-   ```bash
-   npm run build
-   ```
-
-4. Load in Chrome:
+2. Load in Chrome:
    - Open Chrome and go to `chrome://extensions/`
    - Enable "Developer mode"
    - Click "Load unpacked"
    - Select the `dist` folder
+
+### From Source
+
+To rebuild `dist/` from the TypeScript sources (for example to review or verify the build):
+
+1. Install dependencies from the lockfile:
+   ```bash
+   npm ci
+   ```
+
+2. Build the extension:
+   ```bash
+   npm run build
+   ```
+
+3. Load the freshly built `dist` folder in Chrome as described above.
 
 ## Usage
 
@@ -99,7 +107,7 @@ A Chrome extension that adds a powerful markdown editor to ServiceNow comment fi
 ## Project Structure
 
 ```
-SNComposer/
+servicenow-markdown-composer/
 ├── src/
 │   ├── content/          # Content scripts
 │   │   ├── index.ts                  # Entry point
@@ -121,10 +129,12 @@ SNComposer/
 │   │   ├── markdown-converter.ts     # Markdown to HTML conversion
 │   │   ├── state-manager.ts          # Storage & state management
 │   │   └── ...
-│   ├── popup/            # Extension popup
-│   └── styles/           # CSS styles
-├── lib/                  # Vendored libraries
+│   └── popup/            # Extension popup
+├── dist/                 # Prebuilt extension (output of `npm run build`)
+├── lib/                  # Vendored libraries (Showdown, Prism)
+├── dictionaries/         # en_US spell-check dictionary
 ├── assets/               # Icons and images
+├── generate-icons.js     # Icon generation script
 ├── manifest.json         # Extension manifest
 ├── webpack.config.js     # Webpack configuration
 └── tsconfig.json         # TypeScript configuration
